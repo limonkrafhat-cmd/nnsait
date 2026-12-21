@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEON — пространство идей</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080910;
+      --text: #f4f3ff;
+      --muted: #aaa9bd;
+      --violet: #a875ff;
+      --pink: #ff69c8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at 75% 15%, #53258338, transparent 38%),
+        radial-gradient(ellipse at 15% 55%, #1a4e7540, transparent 40%);
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      opacity: .035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+    }
+
+    nav {
+      width: min(1120px, calc(100% - 48px));
+      height: 86px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      animation: fadeDown .8s both;
+    }
+
+    .logo {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: .16em;
+    }
+
+    .logo span { color: var(--pink); }
+
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .92rem;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: white; }
+
+    .nav-button, .button {
+      border: 1px solid #ffffff32;
+      border-radius: 999px;
+      background: #ffffff0b;
+      color: white;
+      text-decoration: none;
+      padding: 12px 20px;
+      font: inherit;
+      cursor: pointer;
+      transition: transform .25s, background .25s, border-color .25s;
+    }
+    .nav-button:hover, .button:hover {
+      transform: translateY(-3px);
+      background: #ffffff18;
+      border-color: #ffffff70;
+    }
+
+    .hero {
+      width: min(1120px, calc(100% - 48px));
+      min-height: 690px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 20px;
+      padding: 55px 0 90px;
+    }
+
+    .hero-copy { animation: fadeUp .9s .15s both; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid #ffffff20;
+      background: #ffffff08;
+      color: #d4c9ff;
+      padding: 9px 14px;
+      border-radius: 30px;
+      font-size: .83rem;
+      margin-bottom: 27px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #8dffbe;
+      box-shadow: 0 0 12px #8dffbe;
+      animation: blink 1.5s infinite;
+    }
+
+    h1 {
+      max-width: 680px;
+      font-size: clamp(3.3rem, 7.5vw, 6.8rem);
+      line-height: .98;
+      letter-spacing: -.075em;
+    }
+
+    h1 .gradient {
+      background: linear-gradient(100deg, #bca0ff, #ff83d2 55%, #ffc481);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy > p {
+      max-width: 480px;
+      margin-top: 25px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.75;
+    }
+
+    .actions { display: flex; gap: 13px; margin-top: 31px; }
+    .button.primary {
+      border: 0;
+      color: #16101f;
+      font-weight: 750;
+      background: linear-gradient(110deg, #c5a6ff, #ff93d7);
+      box-shadow: 0 8px 35px #bd69ff35;
+    }
+    .button.primary:hover { box-shadow: 0 12px 42px #bd69ff70; }
+
+    .visual {
+      position: relative;
+      height: 500px;
+      display: grid;
+      place-items: center;
+      animation: fadeIn 1.2s .35s both;
+    }
+
+    .orbit {
+      position: absolute;
+      width: 410px;
+      height: 410px;
+      border: 1px solid #ffffff19;
+      border-radius: 50%;
+      animation: spin 28s linear infinite;
+    }
+    .orbit::before, .orbit::after {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ff83d2;
+      box-shadow: 0 0 20px #ff83d2;
+    }
+    .orbit::before { top: 49px; left: 59px; }
+    .orbit::after { bottom: 68px; right: 31px; background: #9b8aff; }
+
+    .orbit.two {
+      width: 330px;
+      height: 330px;
+      border-color: #b899ff25;
+      animation-direction: reverse;
+      animation-duration: 19s;
+    }
+    .orbit.two::before { background: #9b8aff; top: 40px; left: 42px; }
+    .orbit.two::after { display: none; }
+
+    .orb {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 34% 27%, #fff5 0 2%, transparent 18%),
+        radial-gradient(circle at 35% 32%, #e9b6ff, #9862ee 32%, #4d2e99 62%, #18132d 79%);
+      box-shadow: inset -20px -24px 50px #070711cc, 0 0 90px #a55cff61;
+      animation: float 5s ease-in-out infinite;
+    }
+    .orb::after {
+      content: "";
+      position: absolute;
+      inset: -18px;
+      border: 1px solid #e2caff38;
+      border-radius: 50%;
+      transform: rotateX(68deg) rotate(-25deg);
+    }
+
+    .floating-card {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 13px 16px;
+      border: 1px solid #ffffff21;
+      border-radius: 14px;
+      background: #171522c9;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 14px 50px #0005;
+      animation: float 4s ease-in-out infinite;
+    }
+    .floating-card strong { display: block; font-size: .88rem; }
+    .floating-card small { color: var(--muted); }
+    .card-icon {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #b98cff, #ff76cb);
+    }
+    .card-one { top: 83px; right: 0; }
+    .card-two { bottom: 90px; left: 0; animation-delay: -2s; }
+
+    .section {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 45px 0 110px;
+    }
+    .section-heading { text-align: center; margin-bottom: 40px; }
+    .section-heading h2 { font-size: clamp(2rem, 4vw, 3.1rem); letter-spacing: -.05em; }
+    .section-heading p { color: var(--muted); margin-top: 12px; }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .feature {
+      padding: 26px;
+      min-height: 205px;
+      border: 1px solid #ffffff16;
+      border-radius: 19px;
+      background: linear-gradient(145deg, #ffffff0c, #ffffff04);
+      transition: transform .3s, border-color .3s, background .3s;
+    }
+    .feature:hover {
+      transform: translateY(-7px);
+      border-color: #c298ff65;
+      background: linear-gradient(145deg, #a975ff18, #ffffff06);
+    }
+    .feature-icon { font-size: 1.55rem; }
+    .feature h3 { margin: 19px 0 9px; }
+    .feature p { color: var(--muted); line-height: 1.65; font-size: .94rem; }
+
+    footer {
+      width: min(1120px, calc(100% - 48px));
+      margin: auto;
+      padding: 25px 0 35px;
+      border-top: 1px solid #ffffff14;
+      display: flex;
+      justify-content: space-between;
+      color: #858397;
+      font-size: .88rem;
+    }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s, transform .7s; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-13px); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes blink { 50% { opacity: .4; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-15px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    @media (max-width: 760px) {
+      nav { height: 72px; }
+      .nav-links { display: none; }
+      .nav-button { padding: 10px 15px; font-size: .85rem; }
+      .hero { grid-template-columns: 1fr; padding-top: 55px; gap: 0; }
+      .hero-copy { text-align: center; }
+      .hero-copy > p { margin-inline: auto; }
+      .eyebrow { margin-bottom: 20px; }
+      .actions { justify-content: center; }
+      .visual { height: 390px; }
+      .orbit { width: 320px; height: 320px; }
+      .orbit.two { width: 260px; height: 260px; }
+      .orb { width: 170px; height: 170px; }
+      .card-one { right: 0; top: 38px; }
+      .card-two { left: 0; bottom: 45px; }
+      .features { grid-template-columns: 1fr; }
+      .feature { min-height: auto; }
+      footer { gap: 12px; flex-wrap: wrap; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <nav>
+    <a class="logo" href="#">NEON<span>.</span></a>
+    <div class="nav-links">
+      <a href="#about">О проекте</a>
+      <a href="#features">Возможности</a>
+    </div>
+    <a class="nav-button" href="#features">Исследовать ↗</a>
+  </nav>
+
+  <main>
+    <section class="hero" id="about">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> Новое измерение идей</div>
+        <h1>Создавай<br><span class="gradient">необычное.</span></h1>
+        <p>Пространство, где технологии встречаются с воображением. Превращай смелые идеи в цифровой опыт будущего.</p>
+        <div class="actions">
+          <a class="button primary" href="#features">Начать путешествие ↗</a>
+          <a class="button" href="#about">Узнать больше</a>
+        </div>
+      </div>
+
+      <div class="visual" aria-label="Анимированная светящаяся планета">
+        <div class="orbit"></div>
+        <div class="orbit two"></div>
+        <div class="orb"></div>
+        <div class="floating-card card-one">
+          <div class="card-icon">✦</div>
+          <div><strong>Идея найдена</strong><small>Прямо сейчас</small></div>
+        </div>
+        <div class="floating-card card-two">
+          <div class="card-icon">◈</div>
+          <div><strong>Новый уровень</strong><small>Твори без границ</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-heading reveal">
+        <h2>Будущее начинается здесь</h2>
+        <p>Всё необходимое, чтобы воплотить свои идеи в жизнь.</p>
+      </div>
+      <div class="features">
+        <article class="feature reveal">
+          <div class="feature-icon">✧</div>
+          <h3>Свежий взгляд</h3>
+          <p>Открой новые возможности и посмотри на привычные вещи иначе.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature-icon">◉</div>
+          <h3>Живой дизайн</h3>
+          <p>Плавные анимации и выразительные детали создают особое настроение.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature-icon">↗</div>
+          <h3>Твоя скорость</h3>
+          <p>Адаптивная страница отлично выглядит на телефоне и компьютере.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="logo" href="#">NEON<span>.</span></a>
+    <span>Создано для смелых идей · 2026</span>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+  </script>
+</body>
+</html>
